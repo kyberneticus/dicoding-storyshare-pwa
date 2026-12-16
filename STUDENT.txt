@@ -1,0 +1,2 @@
+APP_URL=<isi_dengan_url_aplikasi_kamu_setelah_deploy>
+MAP_SERVICE_API_KEY=<tidak_diperlukan__tile_layer_OSM_Esri_Carto_tidak_butuh_api_key>

@@ -1,0 +1,60 @@
+{
+  "id": "./",
+  "name": "StoryShare",
+  "short_name": "StoryShare",
+  "description": "Catatan perjalanan dan cerita dari berbagai titik di peta.",
+  "lang": "id",
+  "start_url": "./#/",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f6f0e3",
+  "theme_color": "#21322a",
+  "categories": ["social", "travel", "lifestyle"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Bagikan cerita",
+      "short_name": "Bagikan",
+      "description": "Tulis cerita baru",
+      "url": "./#/add-story",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Cerita tersimpan",
+      "short_name": "Tersimpan",
+      "description": "Buka koleksi offline",
+      "url": "./#/saved",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "screenshots/storyshare-wide.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Peta dan cerita StoryShare"
+    },
+    {
+      "src": "screenshots/storyshare-mobile.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "StoryShare di perangkat seluler"
+    }
+  ]
+}
