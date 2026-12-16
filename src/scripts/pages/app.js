@@ -2,6 +2,7 @@ import routes from '../routes/routes';
 import { getActiveRoute } from '../routes/url-parser';
 import { isAuthenticated, getAccessToken, getUserName, clearSession, escapeHtml } from '../utils';
 import { syncPendingStories } from '../models/offline-sync';
+import { animateNavigation, revealBento } from '../utils/motion';
 
 class App {
   #content = null;
@@ -89,6 +90,8 @@ class App {
       clearSession();
       location.hash = '#/login';
     });
+
+    animateNavigation(navList.querySelector('[aria-current="page"]'));
   }
 
   async renderPage({ focusContent = true } = {}) {
@@ -128,6 +131,7 @@ class App {
       await route.page.afterRender();
     }
 
+    revealBento(this.#content);
     if (focusContent) this.#content.focus({ preventScroll: true });
   }
 }

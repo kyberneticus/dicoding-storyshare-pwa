@@ -1,13 +1,9 @@
 import anime from 'animejs/lib/anime.es.js';
 
-// Motion helper anime.js. Semua animasi dilewati bila pengguna memilih
-// prefers-reduced-motion, supaya tetap ramah aksesibilitas.
-
 function prefersReducedMotion() {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
-// Elemen naik pelan sambil muncul, berurutan (stagger).
 export function staggerRise(targets, { translateY = 16, stagger = 45, duration = 500 } = {}) {
   if (prefersReducedMotion() || !targets || !targets.length) return;
   anime({
@@ -20,8 +16,6 @@ export function staggerRise(targets, { translateY = 16, stagger = 45, duration =
   });
 }
 
-// Muncul halus tanpa pergeseran posisi (untuk elemen Leaflet yang posisinya
-// dikendalikan transform inline, mis. ikon marker).
 export function fadeIn(targets, { stagger = 40, duration = 420 } = {}) {
   if (prefersReducedMotion() || !targets || !targets.length) return;
   anime({
@@ -33,7 +27,6 @@ export function fadeIn(targets, { stagger = 40, duration = 420 } = {}) {
   });
 }
 
-// Konten muncul naik sedikit, dipakai untuk popup peta dan pesan status.
 export function riseIn(target, { duration = 300 } = {}) {
   if (prefersReducedMotion() || !target) return;
   anime({
@@ -45,7 +38,6 @@ export function riseIn(target, { duration = 300 } = {}) {
   });
 }
 
-// Muncul membesar halus, dipakai untuk dialog kamera.
 export function popIn(target, { duration = 240 } = {}) {
   if (prefersReducedMotion() || !target) return;
   anime({
@@ -54,5 +46,76 @@ export function popIn(target, { duration = 240 } = {}) {
     opacity: [0, 1],
     duration,
     easing: 'easeOutCubic',
+  });
+}
+
+export function revealBento(scope) {
+  if (prefersReducedMotion() || !scope) return;
+
+  const heading = scope.querySelector('.page-heading, .detail-header, .auth-page > .page-eyebrow');
+  const tiles = scope.querySelectorAll(
+    '.home-layout > *, .auth-form, .story-form, .settings-item, .saved-controls, .saved-story, .detail-layout > *'
+  );
+
+  if (heading) {
+    anime({
+      targets: heading,
+      opacity: [0, 1],
+      translateY: [18, 0],
+      duration: 460,
+      easing: 'easeOutCubic',
+    });
+  }
+
+  if (tiles.length) {
+    anime({
+      targets: tiles,
+      opacity: [0, 1],
+      translateY: [22, 0],
+      scale: [0.985, 1],
+      delay: anime.stagger(75, { start: 90 }),
+      duration: 620,
+      easing: 'easeOutCubic',
+    });
+  }
+}
+
+export function animateNavigation(activeLink) {
+  if (prefersReducedMotion() || !activeLink) return;
+  anime({
+    targets: activeLink,
+    opacity: [0.4, 1],
+    scale: [0.82, 1],
+    duration: 440,
+    easing: 'easeOutElastic(1, .55)',
+  });
+}
+
+export function setupTactileMotion() {
+  if (prefersReducedMotion() || document.documentElement.dataset.tactileMotionReady) return;
+  document.documentElement.dataset.tactileMotionReady = 'true';
+
+  document.addEventListener('click', (event) => {
+    const control = event.target.closest('.btn, .drawer-button, .nav-list a, .nav-logout, .save-story-button, .delete-saved-button, .install-dismiss');
+    if (!control || control.disabled) return;
+
+    const box = control.getBoundingClientRect();
+    const ripple = document.createElement('span');
+    const diameter = Math.max(box.width, box.height) * 1.6;
+    ripple.className = 'motion-ripple';
+    ripple.style.width = `${diameter}px`;
+    ripple.style.height = `${diameter}px`;
+    ripple.style.left = `${event.clientX - box.left - diameter / 2}px`;
+    ripple.style.top = `${event.clientY - box.top - diameter / 2}px`;
+    control.appendChild(ripple);
+
+    anime({
+      targets: ripple,
+      scale: [0, 1],
+      opacity: [0.3, 0],
+      duration: 540,
+      easing: 'easeOutQuad',
+      complete: () => ripple.remove(),
+    });
   });
 }

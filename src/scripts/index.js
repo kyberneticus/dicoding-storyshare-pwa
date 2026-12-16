@@ -2,11 +2,13 @@ import '../styles/styles.css';
 
 import App from './pages/app';
 import { registerServiceWorker, setupInstallPrompt, setupServiceWorkerMessages } from './utils/pwa';
+import { setupTactileMotion } from './utils/motion';
 
 window.addEventListener('load', () => {
   registerServiceWorker();
   setupInstallPrompt();
   setupServiceWorkerMessages();
+  setupTactileMotion();
 });
 
 document.addEventListener('DOMContentLoaded', async () => {
