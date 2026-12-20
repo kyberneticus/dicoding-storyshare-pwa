@@ -49,12 +49,41 @@ export function popIn(target, { duration = 240 } = {}) {
   });
 }
 
+export async function exitAppPage(scope) {
+  if (prefersReducedMotion() || !scope?.children.length) return;
+  scope.getAnimations().forEach((animation) => animation.cancel());
+  const animation = scope.animate(
+    [
+      { opacity: 1, transform: 'translateY(0)' },
+      { opacity: 0, transform: 'translateY(-8px)' },
+    ],
+    { duration: 130, easing: 'ease-out', fill: 'both' }
+  );
+  try {
+    await animation.finished;
+  } catch {
+    // Route changes can interrupt a previous transition.
+  }
+  animation.cancel();
+}
+
+export function enterAppPage(scope) {
+  if (prefersReducedMotion() || !scope) return;
+  scope.animate(
+    [
+      { opacity: 0, transform: 'translateY(14px)' },
+      { opacity: 1, transform: 'translateY(0)' },
+    ],
+    { duration: 360, easing: 'cubic-bezier(.22, 1, .36, 1)' }
+  );
+}
+
 export function revealBento(scope) {
   if (prefersReducedMotion() || !scope) return;
 
-  const heading = scope.querySelector('.page-heading, .detail-header, .auth-page > .page-eyebrow');
+  const heading = scope.querySelector('.page-heading, .view-header, .detail-header, .auth-page > .page-eyebrow');
   const tiles = scope.querySelectorAll(
-    '.home-layout > *, .auth-form, .story-form, .settings-item, .saved-controls, .saved-story, .detail-layout > *'
+    '.home-layout > *, .auth-form, .story-form, .settings-item, .saved-controls, .detail-layout > *'
   );
 
   if (heading) {

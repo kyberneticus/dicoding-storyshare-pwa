@@ -35,10 +35,45 @@ async function withStore(storeName, mode, operation) {
   });
 }
 
+async function downloadStoryPhoto(photoUrl) {
+  if (!photoUrl) return null;
+  try {
+    const response = await fetch(photoUrl);
+    return response.ok ? response.blob() : null;
+  } catch {
+    return null;
+  }
+}
+
 export async function saveStory(story) {
-  return withStore(SAVED_STORE, 'readwrite', (store) =>
+  await withStore(SAVED_STORE, 'readwrite', (store) =>
     store.put({ ...story, savedAt: new Date().toISOString() })
   );
+
+  if (!story.photoBlob) {
+    downloadStoryPhoto(story.photoUrl)
+      .then((photoBlob) => (photoBlob ? cacheSavedStoryPhoto(story.id, photoBlob) : null))
+      .catch(() => {});
+  }
+}
+
+export async function cacheSavedStoryPhoto(id, photoBlob) {
+  const db = await openDatabase();
+  return new Promise((resolve, reject) => {
+    const transaction = db.transaction(SAVED_STORE, 'readwrite');
+    const store = transaction.objectStore(SAVED_STORE);
+    const request = store.get(id);
+
+    request.addEventListener('success', () => {
+      if (request.result) store.put({ ...request.result, photoBlob });
+    });
+    request.addEventListener('error', () => reject(request.error));
+    transaction.addEventListener('abort', () => reject(transaction.error));
+    transaction.addEventListener('complete', () => {
+      db.close();
+      resolve();
+    });
+  });
 }
 
 export async function getSavedStories() {

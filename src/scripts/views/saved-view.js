@@ -1,26 +1,40 @@
-import { escapeHtml } from '../utils';
+import { escapeHtml, showFormattedDate } from '../utils';
 
 export function savedStoryTemplate(story) {
   return `
     <article class="saved-story" data-story-id="${escapeHtml(story.id)}">
-      <img src="${escapeHtml(story.photoUrl)}" alt="Foto cerita oleh ${escapeHtml(story.name)}" loading="lazy" />
-      <div>
+      <div class="saved-story-media">
+        <img
+          class="saved-story-image"
+          src="${escapeHtml(story.photoUrl)}"
+          alt="Foto cerita oleh ${escapeHtml(story.name)}"
+          loading="lazy"
+        />
+        <span class="saved-story-chip">Tersimpan</span>
+        <button type="button" class="delete-saved-button" data-story-id="${escapeHtml(story.id)}" aria-label="Hapus cerita ${escapeHtml(story.name)} dari koleksi">Hapus</button>
+      </div>
+      <div class="saved-story-body">
         <p class="saved-story-name">${escapeHtml(story.name)}</p>
         <p class="saved-story-description">${escapeHtml(story.description)}</p>
-        <a href="#/story/${escapeHtml(story.id)}">Buka cerita</a>
+        <div class="saved-story-footer">
+          <span>${escapeHtml(showFormattedDate(story.savedAt))}</span>
+          <a href="#/story/${escapeHtml(story.id)}">Buka cerita</a>
+        </div>
       </div>
-      <button type="button" class="delete-saved-button" data-story-id="${escapeHtml(story.id)}" aria-label="Hapus cerita ${escapeHtml(story.name)} dari koleksi">Hapus</button>
     </article>
   `;
 }
 
 export default function savedViewTemplate() {
   return `
-    <section class="saved-page container">
-      <header class="page-heading">
-        <p class="page-eyebrow">Arsip pribadi</p>
-        <h1 id="saved-heading" tabindex="-1">Cerita Tersimpan</h1>
-        <p>Simpan cerita untuk dibaca lagi, bahkan saat koneksi tidak tersedia.</p>
+    <section class="saved-page">
+      <header class="view-header">
+        <div class="view-title-group">
+          <p class="page-eyebrow">Arsip pribadi</p>
+          <h1 id="saved-heading" tabindex="-1">Tersimpan &amp; Offline</h1>
+          <p class="view-subtitle">Cerita favorit yang tetap dapat dibaca ketika koneksi tidak tersedia.</p>
+        </div>
+        <span id="saved-count" class="home-status-pill" aria-live="polite"><span></span>Memuat koleksi</span>
       </header>
 
       <div class="saved-controls" aria-label="Atur cerita tersimpan">

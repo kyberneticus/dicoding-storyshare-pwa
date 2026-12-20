@@ -1,4 +1,4 @@
-const VERSION = 'storyshare-pwa-v7';
+const VERSION = 'storyshare-pwa-v8';
 const BASE_PATH = new URL(self.registration.scope).pathname;
 const urlAtScope = (path = '') => new URL(path, self.registration.scope).toString();
 const APP_SHELL_CACHE = `${VERSION}-shell`;

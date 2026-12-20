@@ -2,7 +2,7 @@ import routes from '../routes/routes';
 import { getActiveRoute } from '../routes/url-parser';
 import { isAuthenticated, getAccessToken, getUserName, clearSession, escapeHtml } from '../utils';
 import { syncPendingStories } from '../models/offline-sync';
-import { animateNavigation, revealBento } from '../utils/motion';
+import { animateNavigation, enterAppPage, exitAppPage, revealBento } from '../utils/motion';
 
 const ICONS = {
   map: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 6.4 5.65-2.2 5.7 2.2 5.65-2.2v13.4l-5.65 2.2-5.7-2.2-5.65 2.2V6.4Z"/><path d="M9.15 4.2v13.4M14.85 6.4v13.4"/></svg>',
@@ -15,6 +15,7 @@ const ICONS = {
 
 class App {
   #content = null;
+  #currentPage = null;
 
   constructor({ content }) {
     this.#content = content;
@@ -130,25 +131,17 @@ class App {
     }
 
     this.#renderNavigation();
-    const swapPage = () => {
-      this.#content.innerHTML = route.page.render();
-    };
+    const isAppRoute = route.auth === 'required';
+    const isNavigatingInsideApp = isAppRoute && this.#content.dataset.appRoute === 'true';
+    if (isNavigatingInsideApp) await exitAppPage(this.#content);
 
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (document.startViewTransition && !prefersReducedMotion) {
-      const transition = document.startViewTransition(swapPage);
-      await transition.updateCallbackDone;
-      await route.page.afterRender();
-      try {
-        await transition.finished;
-      } catch {
-        // Continue when a browser cancels or skips the transition.
-      }
-    } else {
-      swapPage();
-      await route.page.afterRender();
-    }
+    this.#currentPage?.cleanup?.();
+    this.#content.innerHTML = route.page.render();
+    this.#content.dataset.appRoute = String(isAppRoute);
+    this.#currentPage = route.page;
+    if (isAppRoute) enterAppPage(this.#content);
 
+    await route.page.afterRender();
     revealBento(this.#content);
     if (focusContent) this.#content.focus({ preventScroll: true });
   }
