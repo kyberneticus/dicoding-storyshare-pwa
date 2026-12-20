@@ -46,7 +46,7 @@ npm run preview
 
 - Story API default: `https://story-api.dicoding.dev/v1`
 - Untuk mock/local API: `VITE_STORY_API_BASE=http://127.0.0.1:4100/v1 npm run dev`
-- Leaflet memakai OpenStreetMap, Esri, dan CARTO, sehingga tidak membutuhkan API key peta.
+- Leaflet memakai OpenStreetMap dan Esri (satelit + peta gelap), sehingga tidak membutuhkan API key peta.
 
 ## Struktur utama
 

@@ -21,20 +21,14 @@ const TILE_LAYERS = {
     url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
     attribution: 'Tiles &copy; Esri',
   },
-  'Peta Terang (Carto)': {
-    url: 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png',
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; CARTO',
-    subdomains: 'abcd',
-  },
-  'Peta Gelap (Carto)': {
-    url: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png',
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; CARTO',
-    subdomains: 'abcd',
+  'Peta Gelap (Esri)': {
+    url: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',
+    attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ',
   },
 };
 
 function themeDefaultLayer(baseLayers, theme) {
-  return theme === 'dark' ? baseLayers['Peta Gelap (Carto)'] : baseLayers.OpenStreetMap;
+  return theme === 'dark' ? baseLayers['Peta Gelap (Esri)'] : baseLayers.OpenStreetMap;
 }
 
 // Buat peta Leaflet dengan beberapa tile layer + layer control (kriteria multiple tile layer).
@@ -43,9 +37,7 @@ export function createStoryMap(element, { center = CONFIG.DEFAULT_MAP_CENTER, zo
 
   const baseLayers = {};
   Object.entries(TILE_LAYERS).forEach(([name, options]) => {
-    const layerOptions = { attribution: options.attribution };
-    if (options.subdomains) layerOptions.subdomains = options.subdomains;
-    baseLayers[name] = L.tileLayer(options.url, layerOptions);
+    baseLayers[name] = L.tileLayer(options.url, { attribution: options.attribution });
   });
 
   let activeThemeLayer = themeDefaultLayer(baseLayers, document.documentElement.dataset.theme);

@@ -1,2 +1,2 @@
 APP_URL=https://kyberneticus.github.io/dicoding-storyshare-pwa/
-MAP_SERVICE_API_KEY=<tidak_diperlukan__tile_layer_OSM_Esri_Carto_tidak_butuh_api_key>
+MAP_SERVICE_API_KEY=<tidak_diperlukan__tile_layer_OSM_dan_Esri_tidak_butuh_api_key>
