@@ -3,6 +3,9 @@ import '../styles/styles.css';
 import App from './pages/app';
 import { registerServiceWorker, setupInstallPrompt, setupServiceWorkerMessages } from './utils/pwa';
 import { setupTactileMotion } from './utils/motion';
+import { initializeAppearance } from './utils/preferences';
+
+initializeAppearance();
 
 window.addEventListener('load', () => {
   registerServiceWorker();

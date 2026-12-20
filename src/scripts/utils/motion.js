@@ -1,7 +1,7 @@
 import anime from 'animejs/lib/anime.es.js';
 
 function prefersReducedMotion() {
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  return document.documentElement.classList.contains('reduced-motion') || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
 export function staggerRise(targets, { translateY = 16, stagger = 45, duration = 500 } = {}) {

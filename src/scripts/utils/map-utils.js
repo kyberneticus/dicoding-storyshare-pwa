@@ -26,7 +26,16 @@ const TILE_LAYERS = {
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; CARTO',
     subdomains: 'abcd',
   },
+  'Peta Gelap (Carto)': {
+    url: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png',
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; CARTO',
+    subdomains: 'abcd',
+  },
 };
+
+function themeDefaultLayer(baseLayers, theme) {
+  return theme === 'dark' ? baseLayers['Peta Gelap (Carto)'] : baseLayers.OpenStreetMap;
+}
 
 // Buat peta Leaflet dengan beberapa tile layer + layer control (kriteria multiple tile layer).
 export function createStoryMap(element, { center = CONFIG.DEFAULT_MAP_CENTER, zoom = CONFIG.DEFAULT_MAP_ZOOM } = {}) {
@@ -39,8 +48,22 @@ export function createStoryMap(element, { center = CONFIG.DEFAULT_MAP_CENTER, zo
     baseLayers[name] = L.tileLayer(options.url, layerOptions);
   });
 
-  baseLayers.OpenStreetMap.addTo(map);
+  let activeThemeLayer = themeDefaultLayer(baseLayers, document.documentElement.dataset.theme);
+  activeThemeLayer.addTo(map);
   L.control.layers(baseLayers, {}, { position: 'topright' }).addTo(map);
+  map.on('baselayerchange', (event) => {
+    activeThemeLayer = event.layer;
+  });
+
+  const updateThemeLayer = (event) => {
+    const nextLayer = themeDefaultLayer(baseLayers, event.detail?.theme);
+    if (activeThemeLayer === nextLayer) return;
+    map.removeLayer(activeThemeLayer);
+    nextLayer.addTo(map);
+    activeThemeLayer = nextLayer;
+  };
+  window.addEventListener('storyshare:themechange', updateThemeLayer);
+  map.on('unload', () => window.removeEventListener('storyshare:themechange', updateThemeLayer));
 
   return map;
 }

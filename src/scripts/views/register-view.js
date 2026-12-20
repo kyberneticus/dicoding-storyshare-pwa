@@ -10,12 +10,12 @@ export default function registerViewTemplate() {
           </div>
         </aside>
 
-        <div class="auth-pane">
+        <div class="auth-pane auth-pane--register">
           <p class="page-eyebrow">Akun baru</p>
           <h1 class="page-title">Daftar</h1>
           <p class="page-subtitle">Butuh kurang dari satu menit. Janji.</p>
 
-          <form id="register-form" class="auth-form" novalidate>
+          <form id="register-form" class="auth-form auth-form--compact" novalidate>
             <div class="field">
               <label for="register-name">Nama</label>
               <input type="text" id="register-name" name="name" autocomplete="name" required placeholder="Nama kamu" />
