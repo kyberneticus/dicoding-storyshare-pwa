@@ -1,51 +1,65 @@
 <!DOCTYPE html>
 <html lang="id">
   <head>
-    <meta http-equiv="Content-Type" content="text/html;charset=UTF-8" />
+    <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="StoryShare, aplikasi berbagi cerita dengan peta lokasi." />
-    <meta name="theme-color" content="#f5f5f7" />
+    <meta name="theme-color" content="#0f766e" />
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="shortcut icon" href="./favicon.png" />
     <link rel="apple-touch-icon" href="./icons/icon-192.png" />
     <title>StoryShare</title>
 
-
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
     <script type="module" src="/scripts/index.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
 
-    <header class="app-header">
-      <div class="main-header container">
-        <a class="brand-name" href="#/" aria-label="StoryShare, kembali ke beranda">
-          <span class="brand-mark" aria-hidden="true"></span>
-          <span class="brand-text">StoryShare</span>
+    <div class="app-shell">
+      <aside class="nav-rail" aria-label="Navigasi utama">
+        <a class="brand-link" href="#/" aria-label="StoryShare, kembali ke peta">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2.75C8.33 2.75 5.35 5.73 5.35 9.4c0 4.92 6.65 11.85 6.65 11.85s6.65-6.93 6.65-11.85c0-3.67-2.98-6.65-6.65-6.65Z" />
+            <circle cx="12" cy="9.4" r="2.35" />
+          </svg>
+          <span class="rail-tooltip">StoryShare</span>
         </a>
-
-        <nav id="navigation-drawer" class="navigation-drawer" aria-label="Navigasi utama">
-          <ul id="nav-list" class="nav-list"></ul>
+        <nav id="navigation-drawer" class="rail-navigation" aria-label="Halaman aplikasi">
+          <ul id="nav-list" class="rail-list"></ul>
         </nav>
+        <div id="rail-session" class="rail-session"></div>
+      </aside>
 
-        <button
-          id="drawer-button"
-          class="drawer-button"
-          type="button"
-          aria-label="Buka menu navigasi"
-          aria-expanded="false"
-          aria-controls="navigation-drawer"
-        >
-          <span aria-hidden="true">☰</span>
-        </button>
+      <div class="main-wrap">
+        <header class="mobile-topbar">
+          <a class="mobile-brand" href="#/" aria-label="StoryShare, kembali ke peta">
+            <span class="mobile-brand-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 2.75C8.33 2.75 5.35 5.73 5.35 9.4c0 4.92 6.65 11.85 6.65 11.85s6.65-6.93 6.65-11.85c0-3.67-2.98-6.65-6.65-6.65Z" />
+                <circle cx="12" cy="9.4" r="2.35" />
+              </svg>
+            </span>
+            <span>StoryShare</span>
+          </a>
+          <span class="mobile-context">Cerita &amp; peta</span>
+        </header>
+
+        <aside id="connection-status" class="connection-status" role="status" aria-live="polite" hidden></aside>
+        <main id="main-content" class="main-content" tabindex="-1"></main>
       </div>
-    </header>
+    </div>
 
-    <aside id="connection-status" class="connection-status" role="status" aria-live="polite" hidden></aside>
-    <main id="main-content" class="main-content" tabindex="-1"></main>
+    <nav id="mobile-navigation" class="mobile-bottom-nav" aria-label="Navigasi bawah"></nav>
 
     <aside id="install-prompt" class="install-prompt" aria-live="polite" hidden>
       <div>
-        <p class="install-kicker">Bawa ke layar utama</p>
+        <p class="install-kicker">Pasang aplikasi</p>
         <p id="install-status">Pasang StoryShare agar mudah dibuka dari layar utama.</p>
       </div>
       <div class="install-actions">
@@ -53,12 +67,5 @@
         <button type="button" id="dismiss-install-button" class="install-dismiss">Nanti saja</button>
       </div>
     </aside>
-
-    <footer class="app-footer">
-      <div class="container footer-inner">
-        <p>StoryShare &copy; 2026. Aplikasi berbagi cerita.</p>
-        <p>Peta oleh OpenStreetMap, Esri, dan CARTO.</p>
-      </div>
-    </footer>
   </body>
 </html>

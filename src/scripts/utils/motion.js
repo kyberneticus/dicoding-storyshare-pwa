@@ -96,7 +96,7 @@ export function setupTactileMotion() {
   document.documentElement.dataset.tactileMotionReady = 'true';
 
   document.addEventListener('click', (event) => {
-    const control = event.target.closest('.btn, .drawer-button, .nav-list a, .nav-logout, .save-story-button, .delete-saved-button, .install-dismiss');
+    const control = event.target.closest('.btn, .rail-item, .rail-cta, .mobile-nav-item, .mobile-fab, .save-story-button, .delete-saved-button, .install-dismiss');
     if (!control || control.disabled) return;
 
     const box = control.getBoundingClientRect();
